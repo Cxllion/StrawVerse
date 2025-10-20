@@ -4,27 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>StrawVerse | <%= catagorie %></title>
-    <link rel="stylesheet" href="/css/index.css" />
-    <link rel="stylesheet" href="/css/icons.css" />
-    <link rel="stylesheet" href="/css/navbar.css" />
-    <link rel="stylesheet" href="/css/loading.css" />
-    <link rel="stylesheet" href="/css/libs/slimselect.css" />
+    <link rel="stylesheet" href="/css/main.css" />
   </head>
-  <body>
+  <body class="bg-secondary text-primary dark:bg-secondary-dark dark:text-primary-dark font-sans">
     <!-- navbar -->
     <%- include("components/navbar", { MalLoggedIn: MalLoggedIn }) %>
 
     <!-- loading -->
-    <div id="loading-container">
-      <img src="./images/loading.gif" class="loading-image" />
-      <div class="loading-text">Loading</div>
+    <div id="loading-container" class="fixed inset-0 bg-secondary dark:bg-secondary-dark z-50 flex flex-col items-center justify-center">
+      <img src="./images/loading.gif" class="h-32 w-32" />
+      <div class="text-lg mt-4">Loading</div>
     </div>
 
     <!-- main content -->
-    <main class="main-content">
-      <h2><%= catagorie %></h2>
-      <section class="anime-filters" id="anime-filters"></section>
-      <section class="anime-grid" id="anime-grid"></section>
+    <main class="container mx-auto px-4 py-8">
+      <h2 class="text-3xl font-bold mb-8"><%= catagorie %></h2>
+      <section class="anime-filters mb-8" id="anime-filters"></section>
+      <section class="anime-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8" id="anime-grid"></section>
     </main>
     <script src="/js/libs/slimselect.js"></script>
     <script src="/js/index.js"></script>
